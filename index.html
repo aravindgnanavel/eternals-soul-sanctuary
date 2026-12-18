@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eternals Soul Sanctuary | Awaken the Infinity Within</title>
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cinzel (Your preferred royal gold serif) & Plus Jakarta Sans (Clean modern sans) -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind Theme Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#050B18',      // Deep cosmic navy
+                        surface: '#0A1428',       // Subtle elevated card surface
+                        gold: {
+                            300: '#FDE68A',
+                            400: '#F4C430',       // Original vibrant golden colour
+                            500: '#D4A017',
+                        },
+                        muted: '#94A3B8',
+                    },
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles: Clean, Human-Crafted, Zero Overflow -->
+    <style>
+        html,
+        body {
+            background-color: #050B18;
+            color: #F1F5F9;
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100%;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Subtle ambient depth behind hero */
+        .hero-bg {
+            background: radial-gradient(circle at 50% 30%, rgba(244, 196, 48, 0.08) 0%, rgba(5, 11, 24, 0) 60%);
+        }
+
+        /* Clean Hairline Underline Hover Effect for Nav Links */
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 1px;
+            background-color: #F4C430;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Smooth Fade-In on Scroll */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-gold-400 selection:text-obsidian">
+
+    <!-- ==========================================
+         SECTION 1: NAVIGATION BAR
+         Purpose: Crisp single-line desktop nav & clean mobile hamburger
+         ========================================== -->
+    <header id="navbar"
+        class="fixed top-0 left-0 right-0 z-50 bg-obsidian/90 backdrop-blur-md border-b border-white/10 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+
+            <!-- Brand Wordmark: Single-line on all screen sizes -->
+            <a href="#home"
+                class="font-serif text-[14px] sm:text-lg lg:text-xl font-semibold tracking-[0.12em] sm:tracking-[0.16em] text-white whitespace-nowrap shrink-0">
+                <span class="text-gold-400">ETERNALS</span> SOUL SANCTUARY
+            </a>
+
+            <!-- Desktop Navigation (Visible on lg+ so items never wrap or crowd) -->
+            <nav class="hidden lg:flex items-center gap-10 shrink-0">
+                <a href="#philosophy"
+                    class="nav-link text-xs uppercase tracking-[0.18em] text-slate-300 hover:text-gold-400 transition whitespace-nowrap">Philosophy</a>
+                <a href="#guide"
+                    class="nav-link text-xs uppercase tracking-[0.18em] text-slate-300 hover:text-gold-400 transition whitespace-nowrap">The
+                    Guide</a>
+                <a href="#contact"
+                    class="nav-link text-xs uppercase tracking-[0.18em] text-slate-300 hover:text-gold-400 transition whitespace-nowrap">Contact</a>
+                <button onclick="openWhatsApp()"
+                    class="px-6 py-2.5 border border-gold-400/80 text-gold-400 text-xs uppercase tracking-[0.18em] font-medium hover:bg-gold-400 hover:text-obsidian transition duration-300 whitespace-nowrap">
+                    Connect Now
+                </button>
+            </nav>
+
+            <!-- Mobile / Tablet Hamburger Button -->
+            <button id="menu-toggle" aria-label="Open navigation menu"
+                class="lg:hidden p-2 text-slate-200 hover:text-gold-400 transition shrink-0">
+                <svg id="icon-menu" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 16.5h16.5" />
+                </svg>
+                <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.5"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-drawer" class="hidden lg:hidden bg-surface border-t border-white/10 px-6 py-8">
+            <nav class="flex flex-col space-y-6 text-center">
+                <a href="#philosophy"
+                    class="mobile-link text-xs uppercase tracking-[0.22em] text-slate-200 hover:text-gold-400 transition">Philosophy</a>
+                <a href="#guide"
+                    class="mobile-link text-xs uppercase tracking-[0.22em] text-slate-200 hover:text-gold-400 transition">The
+                    Guide</a>
+                <a href="#contact"
+                    class="mobile-link text-xs uppercase tracking-[0.22em] text-slate-200 hover:text-gold-400 transition">Contact</a>
+                <div class="pt-2">
+                    <button onclick="openWhatsApp()"
+                        class="w-full max-w-xs mx-auto px-6 py-3.5 bg-gold-400 text-obsidian text-xs uppercase tracking-[0.2em] font-semibold hover:bg-gold-300 transition">
+                        Connect on WhatsApp
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         SECTION 2: HERO SECTION
+         Purpose: Clean, serene centerpiece with Cinzel & vibrant Gold
+         ========================================== -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center px-6 pt-28 pb-20 text-center">
+        <div class="max-w-4xl mx-auto">
+
+            <!-- Clean Editorial Eyebrow (Matches Client Poster) -->
+            <div class="flex items-center justify-center gap-4 mb-10">
+                <span class="hidden sm:block w-10 h-px bg-gold-400/50"></span>
+                <p class="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-gold-400 font-medium">
+                    Seek Uniquely &nbsp;&bull;&nbsp; Understand Deeply &nbsp;&bull;&nbsp; Share with Love
+                </p>
+                <span class="hidden sm:block w-10 h-px bg-gold-400/50"></span>
+            </div>
+
+            <!-- Main Headline (Cinzel Font) -->
+            <h1
+                class="font-serif text-4xl sm:text-6xl md:text-7xl font-semibold text-white leading-[1.15] tracking-wide mb-8">
+                Awaken the <br>
+                <span class="text-gold-400">Infinity</span> Within
+            </h1>
+
+            <!-- Supporting Copy -->
+            <p class="text-muted text-base sm:text-lg max-w-xl mx-auto mb-12 leading-relaxed font-light">
+                Step beyond the ordinary into a sanctuary of stillness, sacred resonance, and inner alignment. Discover
+                the timeless connection between your spirit and the universe.
+            </p>
+
+            <!-- Clean Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="openWhatsApp()"
+                    class="w-full sm:w-auto px-9 py-4 bg-gold-400 text-obsidian text-xs uppercase tracking-[0.2em] font-semibold hover:bg-gold-300 transition duration-300">
+                    Connect on WhatsApp
+                </button>
+                <a href="#philosophy"
+                    class="w-full sm:w-auto px-9 py-4 border border-white/20 text-slate-200 text-xs uppercase tracking-[0.2em] hover:border-gold-400 hover:text-gold-400 transition duration-300">
+                    Explore Sanctuary
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hairline Section Divider -->
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="h-px bg-white/10"></div>
+    </div>
+
+    <!-- ==========================================
+         SECTION 3: PHILOSOPHY
+         Purpose: Clean three-column editorial layout
+         ========================================== -->
+    <section id="philosophy" class="py-24 sm:py-32 px-6 max-w-7xl mx-auto">
+        <div class="max-w-xl mb-16 sm:mb-20 fade-up">
+            <p class="text-gold-400 text-xs uppercase tracking-[0.25em] mb-4 font-medium">Our Foundation</p>
+            <h2 class="font-serif text-3xl sm:text-5xl text-white font-semibold leading-tight">
+                The Three-Fold Connection
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/10 border border-white/10 fade-up">
+            <!-- Pillar 01 -->
+            <div class="bg-obsidian p-10 sm:p-12 hover:bg-surface transition duration-300">
+                <span class="font-serif text-2xl text-gold-400 block mb-8">01</span>
+                <h3 class="font-serif text-xl sm:text-2xl text-white mb-4">The Human Soul</h3>
+                <p class="text-muted text-sm leading-relaxed font-light">
+                    Turning inward to observe, quiet the noise, and awaken the dormant awareness that resides at the
+                    center of your being.
+                </p>
+            </div>
+
+            <!-- Pillar 02 -->
+            <div class="bg-obsidian p-10 sm:p-12 hover:bg-surface transition duration-300">
+                <span class="font-serif text-2xl text-gold-400 block mb-8">02</span>
+                <h3 class="font-serif text-xl sm:text-2xl text-white mb-4">The Cosmos</h3>
+                <p class="text-muted text-sm leading-relaxed font-light">
+                    Recognizing that we are not separate from the universe, but an active expression of its boundless
+                    intelligence and rhythm.
+                </p>
+            </div>
+
+            <!-- Pillar 03 -->
+            <div class="bg-obsidian p-10 sm:p-12 hover:bg-surface transition duration-300">
+                <span class="font-serif text-2xl text-gold-400 block mb-8">03</span>
+                <h3 class="font-serif text-xl sm:text-2xl text-white mb-4">Divine Energy</h3>
+                <p class="text-muted text-sm leading-relaxed font-light">
+                    Experiencing the subtle force that unites all life—cultivated through sacred resonance,
+                    contemplation, and pure presence.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 4: SPIRITUAL GUIDE
+         Purpose: Calm, understated editorial feature for Shivavishman SR
+         ========================================== -->
+    <section id="guide" class="py-20 sm:py-28 px-6 max-w-5xl mx-auto">
+        <div class="border border-white/10 bg-surface/60 px-8 py-16 sm:p-20 text-center fade-up">
+            <p class="text-gold-400 text-xs uppercase tracking-[0.28em] mb-4 font-medium">Spiritual Guide</p>
+            <h2 class="font-serif text-3xl sm:text-5xl text-white font-semibold mb-6">
+                Shivavishman SR
+            </h2>
+            <div class="w-12 h-px bg-gold-400/70 mx-auto mb-8"></div>
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-10 font-light">
+                Guiding seekers toward inner stillness and cosmic alignment through timeless wisdom, sacred resonance,
+                and silent contemplation. Every session is an invitation to return to your true essence.
+            </p>
+            <button
+                onclick="openWhatsApp('Hello, I would like to know more about the sessions guided by Shivavishman SR.')"
+                class="px-8 py-3.5 border border-gold-400/80 text-gold-400 text-xs uppercase tracking-[0.2em] font-medium hover:bg-gold-400 hover:text-obsidian transition duration-300">
+                Inquire About Sessions
+            </button>
+        </div>
+    </section>
+
+    <!-- ==========================================
+<!-- ==========================================
+     SECTION 5: FOOTER & CONTACT (CLEAN & BALANCED)
+     ========================================== -->
+    <footer id="contact" class="border-t border-white/10 bg-obsidian pt-16 pb-10 px-6 mt-12">
+        <div class="max-w-6xl mx-auto">
+            <!-- Main Row: Left (Brand + Social + Email) | Right (QR Code) -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-10 text-center md:text-left">
+
+                <!-- Left Side -->
+                <div class="space-y-5">
+                    <div>
+                        <h3 class="font-serif text-xl sm:text-2xl tracking-[0.14em] text-white font-semibold">
+                            <span class="text-gold-400">ETERNALS</span> SOUL SANCTUARY
+                        </h3>
+                        <p class="text-muted text-sm font-light mt-2">
+                            Awaken the infinity within.
+                        </p>
+                    </div>
+
+                    <!-- Social Media Icons (Updated from Poster) -->
+                    <div class="flex items-center justify-center md:justify-start gap-5">
+                        <!-- WhatsApp Icon -->
+                        <button onclick="openWhatsApp()" aria-label="WhatsApp"
+                            class="text-slate-400 hover:text-gold-400 transition duration-300">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+                            </svg>
+                        </button>
+
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/EternalsSoulSanctuary/" target="_blank"
+                            rel="noopener noreferrer" aria-label="Instagram"
+                            class="text-slate-400 hover:text-gold-400 transition duration-300">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5"
+                                viewBox="0 0 24 24">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+
+                        <!-- YouTube -->
+                        <a href="https://www.youtube.com/@EternalsSoulSanctuary" target="_blank"
+                            rel="noopener noreferrer" aria-label="YouTube"
+                            class="text-slate-400 hover:text-gold-400 transition duration-300">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5"
+                                viewBox="0 0 24 24">
+                                <path
+                                    d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z">
+                                </path>
+                                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                            </svg>
+                        </a>
+
+                        <!-- Facebook -->
+                        <a href="https://www.facebook.com/EternalsSoulSanctuary" target="_blank"
+                            rel="noopener noreferrer" aria-label="Facebook"
+                            class="text-slate-400 hover:text-gold-400 transition duration-300">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5"
+                                viewBox="0 0 24 24">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Email Link with Colon (Updated from Poster) -->
+                    <div class="text-sm text-slate-300 font-light">
+                        <a href="mailto:eternalssoulsanctuary@gmail.com"
+                            class="hover:text-gold-400 transition whitespace-nowrap">
+                            <span class="text-gold-400 font-medium mr-1">Email:</span> eternalssoulsanctuary@gmail.com
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Side: QR Code -->
+                <div class="flex flex-col items-center shrink-0">
+                    <div class="bg-white p-2 rounded-sm w-24 h-24 flex items-center justify-center shadow-sm">
+                        <img id="qr-code-img" src="" alt="Scan to Connect on WhatsApp"
+                            class="w-full h-full object-contain">
+                    </div>
+                    <span class="text-[11px] uppercase tracking-[0.16em] text-muted mt-3">Scan for WhatsApp</span>
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright Bar (Clean & Centered) -->
+            <div class="mt-14 pt-6 border-t border-white/10 text-center text-xs text-slate-500 font-light">
+                <p>&copy; <span id="current-year"></span> Eternals Soul Sanctuary. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         JAVASCRIPT: CONFIGURATION & INTERACTIONS
+         ========================================== -->
+    <script>
+        // Client WhatsApp Configuration
+        const CLIENT_WHATSAPP_NUMBER = "919787822992";
+        const DEFAULT_MESSAGE = "Namaskaram, I would like to connect with Eternals Soul Sanctuary.";
+
+        function openWhatsApp(customMessage = DEFAULT_MESSAGE) {
+            const url = `https://wa.me/${CLIENT_WHATSAPP_NUMBER}?text=${encodeURIComponent(customMessage)}`;
+            window.open(url, '_blank');
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // Dynamic Copyright Year
+            document.getElementById("current-year").textContent = new Date().getFullYear();
+
+            // Dynamic WhatsApp QR Code
+            const waLink = `https://wa.me/${CLIENT_WHATSAPP_NUMBER}?text=${encodeURIComponent(DEFAULT_MESSAGE)}`;
+            document.getElementById("qr-code-img").src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(waLink)}`;
+
+            // Mobile Hamburger Toggle
+            const menuToggle = document.getElementById("menu-toggle");
+            const mobileDrawer = document.getElementById("mobile-drawer");
+            const iconMenu = document.getElementById("icon-menu");
+            const iconClose = document.getElementById("icon-close");
+
+            menuToggle.addEventListener("click", () => {
+                mobileDrawer.classList.toggle("hidden");
+                iconMenu.classList.toggle("hidden");
+                iconClose.classList.toggle("hidden");
+            });
+
+            document.querySelectorAll(".mobile-link").forEach(link => {
+                link.addEventListener("click", () => {
+                    mobileDrawer.classList.add("hidden");
+                    iconMenu.classList.remove("hidden");
+                    iconClose.classList.add("hidden");
+                });
+            });
+
+            // Scroll Fade-Up Observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll(".fade-up").forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+
+</html>
